@@ -1,0 +1,15 @@
+{
+      "system": {
+            "A": true,
+            "B": false,
+            "session name": "default",
+            "dump": true
+      },
+      "task": {
+            "feed": true,
+            "water": true,
+            "buzzer": true,
+            "connect": true,
+            "stepper": true
+      }
+}
