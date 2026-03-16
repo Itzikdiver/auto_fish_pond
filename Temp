@@ -1,0 +1,37 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Hardcoded parameters
+FILE_NAME = "collector.xlsx"
+X_COL = "x"
+Y_COL = "y"
+DIFF_COL = "diff"
+
+# Read Excel file
+df = pd.read_excel(FILE_NAME)
+
+# Keep only needed columns
+df = df[[X_COL, Y_COL, DIFF_COL]].dropna()
+
+# Create pivot table for heatmap
+heatmap_data = df.pivot(index=Y_COL, columns=X_COL, values=DIFF_COL)
+
+# Sort axes
+heatmap_data = heatmap_data.sort_index().sort_index(axis=1)
+
+# Plot heatmap
+plt.figure(figsize=(10, 8))
+im = plt.imshow(heatmap_data, aspect="auto", origin="lower")
+
+# Axis labels
+plt.xticks(range(len(heatmap_data.columns)), heatmap_data.columns, rotation=45)
+plt.yticks(range(len(heatmap_data.index)), heatmap_data.index)
+
+plt.xlabel(X_COL)
+plt.ylabel(Y_COL)
+plt.title("Heatmap of diff")
+
+plt.colorbar(im, label=DIFF_COL)
+plt.tight_layout()
+
+plt.show()
